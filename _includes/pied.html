@@ -1,0 +1,43 @@
+{%- assign studio = site.data.studio -%}
+<footer class="pied">
+  <div class="conteneur">
+    <div class="pied__grille">
+      <div class="pied__marque">
+        <a class="logo logo--clair" href="{{ '/' | relative_url }}" aria-label="FEATCLUB, retour à l'accueil">
+          {% include marque.html %}
+          <span class="logo__nom">Featclub</span>
+        </a>
+        <p>{{ studio.slogan }}</p>
+        <p><a href="{{ studio.instagram }}" rel="noopener">Suivre l'actualité sur Instagram</a></p>
+      </div>
+      <div>
+        <h2 class="pied__titre">Adresse</h2>
+        <address>{{ studio.adresse.rue }}<br>{{ studio.adresse.code_postal }} {{ studio.adresse.ville }}</address>
+        <p><a href="{{ studio.adresse.itineraire }}" rel="noopener">Itinéraire</a></p>
+      </div>
+      <div>
+        <h2 class="pied__titre">Heures d'ouverture</h2>
+        {% include horaires.html %}
+      </div>
+      <div>
+        <h2 class="pied__titre">Contact</h2>
+        <p><a href="mailto:{{ studio.email }}">{{ studio.email }}</a></p>
+      </div>
+    </div>
+    <nav class="pied__liens" aria-label="Pages du site">
+      <ul role="list">
+        {%- for lien in site.data.menu.principal %}
+        <li><a href="{{ lien.url | relative_url }}">{{ lien.titre | escape }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+    <nav class="pied__liens pied__liens--discrets" aria-label="Informations légales">
+      <ul role="list">
+        {%- for lien in site.data.menu.informations %}
+        <li><a href="{{ lien.url | relative_url }}">{{ lien.titre | escape }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+    <p class="pied__mention">© {{ site.time | date: "%Y" }} {{ studio.societe }}, SIRET {{ studio.siret }}</p>
+  </div>
+</footer>

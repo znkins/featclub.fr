@@ -1,0 +1,9 @@
+{
+  "name": "featclub-outils",
+  "private": true,
+  "type": "module",
+  "description": "Outil facultatif de préparation des photos du site.",
+  "dependencies": {
+    "sharp": "^0.35.0"
+  }
+}

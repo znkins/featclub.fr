@@ -1,0 +1,30 @@
+# Les cours du Small Group Training (page « Small Group Training »).
+
+- nom: Cross Training
+  surnom: Lift
+  points:
+    - Travail de force, endurance et mobilité
+    - Soulever une charge adaptée, c'est bon pour la santé
+    - Accessible à tous, progression durable
+
+- nom: Run Training
+  surnom: Run & Lift
+  nouveau: true
+  points:
+    - Renforcement du bas du corps et prévention des blessures
+    - Travail d'endurance
+    - Approche spécifique à la course à pied, accessible à tous
+
+- nom: Boxe
+  surnom: Punch
+  points:
+    - Technique boxe et cardio
+    - "Entraînement challengeant : énergie et coordination"
+    - Accessible tous niveaux, ambiance bienveillante
+
+- nom: Pilates
+  surnom: Flow
+  points:
+    - Améliore la posture, renforcement profond et mobilité
+    - Approche contrôlée et progressive
+    - "Accessible à tous : un corps plus aligné, fort et mobile"

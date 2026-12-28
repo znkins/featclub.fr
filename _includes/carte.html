@@ -1,0 +1,6 @@
+{%- comment %} Carte Google Maps chargée seulement à la demande : aucune donnée n'est envoyée à Google avant le clic. {% endcomment -%}
+{%- assign studio = site.data.studio -%}
+<div class="carte">
+  <button class="carte__bouton" type="button" data-carte="{{ studio.adresse.carte }}">Afficher la carte Google Maps</button>
+  <noscript><a href="{{ studio.adresse.itineraire }}">Voir le studio sur Google Maps</a></noscript>
+</div>

@@ -1,0 +1,34 @@
+---
+permalink: /pages/contact
+title: Contact
+titre_seo: Contact et réservation | Studio de coaching sportif FEATCLUB
+description: "Contactez FEATCLUB pour réserver une séance de coaching sportif, poser vos questions ou être conseillé sur nos offres."
+chapeau: "Une question, une séance à réserver, un conseil sur nos offres ? Écrivez-nous, nous essayons de répondre dans les meilleurs délais."
+actions:
+  - titre: Écrire à hello@featclub.fr
+    url: mailto:hello@featclub.fr
+  - titre: Instagram
+    url: https://www.instagram.com/featclub.fr/
+---
+{%- assign studio = site.data.studio -%}
+<section class="section">
+  <div class="conteneur coordonnees">
+    <div>
+      <h2>Adresse</h2>
+      <address>{{ studio.nom }}<br>{{ studio.adresse.rue }}<br>{{ studio.adresse.code_postal }} {{ studio.adresse.ville }}</address>
+      <p><a href="{{ studio.adresse.itineraire }}" rel="noopener">Itinéraire</a></p>
+    </div>
+    <div>
+      <h2>Heures d'ouverture</h2>
+      {% include horaires.html %}
+    </div>
+    <div>
+      <h2>Personal Training</h2>
+      <p>Pour programmer une séance d'essai, contactez directement le headcoach Simon.</p>
+      <p><a href="{{ studio.whatsapp_pt }}" rel="noopener">Écrire à Simon sur WhatsApp</a></p>
+    </div>
+  </div>
+  <div class="conteneur espace-haut">
+    {% include carte.html %}
+  </div>
+</section>

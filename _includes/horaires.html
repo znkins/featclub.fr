@@ -1,0 +1,5 @@
+<dl class="horaires">
+  {%- for h in site.data.studio.horaires %}
+  <div><dt>{{ h.jours | escape }}</dt><dd>{{ h.heures | escape }}</dd></div>
+  {%- endfor %}
+</dl>

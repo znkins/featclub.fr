@@ -1,0 +1,38 @@
+---
+layout: default
+---
+{%- comment -%}
+  Page courante : un titre en « autocollant », une étiquette, un chapeau, des
+  boutons et une photo facultatifs, renseignés dans l'en-tête de chaque page.
+{%- endcomment -%}
+<header class="entree{% if page.image %} entree--photo{% endif %}">
+  <div class="conteneur entree__grille">
+    <div class="entree__texte">
+      <div class="autocollant">
+        <h1 class="autocollant__titre">{{ page.titre_coupe | default: page.title }}</h1>
+        {%- if page.etiquette %}
+        <p class="autocollant__etiquette">{{ page.etiquette }}</p>
+        {%- endif %}
+      </div>
+      {%- if page.chapeau %}
+      <p class="chapeau">{{ page.chapeau }}</p>
+      {%- endif %}
+      {%- if page.actions %}
+      <p class="actions">
+        {%- for action in page.actions %}
+        {%- assign premier = action.url | slice: 0 -%}
+        {%- assign externe = false -%}
+        {%- if action.url contains "://" -%}{%- assign externe = true -%}{%- endif %}
+        <a class="bouton{% unless forloop.first %} bouton--contour{% endunless %}" href="{% if externe or premier == "#" %}{{ action.url }}{% else %}{{ action.url | relative_url }}{% endif %}"{% if externe %} rel="noopener"{% endif %}>{{ action.titre }}</a>
+        {%- endfor %}
+      </p>
+      {%- endif %}
+    </div>
+    {%- if page.image %}
+    <div class="entree__photo">
+      {% include img.html src=page.image alt=page.image_alt sizes="(min-width: 60rem) 34rem, 100vw" prioritaire=true %}
+    </div>
+    {%- endif %}
+  </div>
+</header>
+{{ content }}

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+{% include head.html %}
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+{% include entete.html %}
+<main id="contenu">
+{{ content }}
+</main>
+{% include pied.html %}
+<script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%y%m%d%H%M' }}" defer></script>
+</body>
+</html>

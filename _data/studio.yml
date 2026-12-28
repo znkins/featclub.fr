@@ -1,0 +1,45 @@
+# Les informations du studio, reprises partout sur le site (en-tête, pied de
+# page, page Contact, données pour Google). Une modification ici suffit.
+
+nom: FEATCLUB Studio
+site: https://www.featclub.fr
+slogan: Bouger mieux pour être mieux.
+
+adresse:
+  rue: 102 Route de la Reine
+  code_postal: "92100"
+  ville: Boulogne-Billancourt
+  pays: France
+  # Lien « Itinéraire » et carte affichée à la demande.
+  itineraire: https://www.google.com/maps/search/?api=1&query=FEATCLUB+Studio%2C+102+Route+de+la+Reine%2C+92100+Boulogne-Billancourt
+  carte: https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2623.4193546152745!2d2.238485915675269!3d48.839851179286984!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e67b85ab8cb4a7%3A0xbce75ff5b26eb72d!2s102%20Rte%20de%20la%20Reine%2C%2092100%20Boulogne-Billancourt!5e0!3m2!1sfr!2sfr!4v1685343196794!5m2!1sfr!2sfr
+
+email: hello@featclub.fr
+instagram: https://www.instagram.com/featclub.fr/
+
+# « code » sert à Google (format schema.org) ; laisser vide un jour de fermeture.
+horaires:
+  - jours: Lundi à vendredi
+    heures: 7h – 20h
+    code: Mo-Fr 07:00-20:00
+  - jours: Samedi
+    heures: 9h – 12h
+    code: Sa 09:00-12:00
+  - jours: Dimanche
+    heures: Fermé
+
+# Bandeau d'annonce en haut de chaque page. Pour le retirer, vider « texte ».
+# « fin » est facultatif : passé ce jour (inclus), le bandeau se masque seul.
+annonce:
+  texte: "❄️ Fermeture hivernale du studio : du 24.12 au 01.01 inclus"
+  fin: 2027-01-01
+
+# Personal Training : prise de contact sur WhatsApp avec le headcoach.
+whatsapp_pt: https://api.whatsapp.com/send?phone=33641942556&text=Contactez-moi%20pour%20programmer%20une%20s%C3%A9ance%20personnalis%C3%A9e.
+# Groupe WhatsApp du Feat Run Club.
+whatsapp_run: https://chat.whatsapp.com/I1Cx0w6sCnVBjDerhAjJ5Q?mode=wwc
+
+# Mentions d'identité (pied de page, page Coordonnées).
+societe: FEATCLUB SAS
+siret: 944 364 934 00017
+hebergeur: "GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis"

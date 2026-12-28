@@ -1,0 +1,42 @@
+{%- comment -%}
+  Liste de tarifs tirée de _data/offres.yml. Paramètres facultatifs :
+  famille (sgt, pt, pt-duo, run, nutrition), genre (essai, pack…),
+  sauf (genres à écarter, séparés par des virgules), h (niveau de titre, h3 par défaut).
+{%- endcomment -%}
+{%- assign balise = include.h | default: "h3" -%}
+<ul class="tarifs" role="list">
+  {%- for offre in site.data.offres -%}
+    {%- if include.famille and offre.famille != include.famille -%}{%- continue -%}{%- endif -%}
+    {%- if include.genre and offre.genre != include.genre -%}{%- continue -%}{%- endif -%}
+    {%- if include.sauf and include.sauf contains offre.genre -%}{%- continue -%}{%- endif %}
+  <li class="tarif tarif--{{ offre.famille }}">
+    <div class="tarif__texte">
+      <{{ balise }} class="tarif__titre">{{ offre.titre | escape }}</{{ balise }}>
+      {%- if offre.etiquette %}
+      <p class="vignette">{{ offre.etiquette | escape }}</p>
+      {%- endif %}
+      {%- if offre.conditions %}
+      <p class="tarif__conditions">{{ offre.conditions | join: " " | escape }}</p>
+      {%- endif %}
+      {%- if offre.etapes %}
+      <ol class="tarif__etapes">
+        {%- for etape in offre.etapes %}
+        <li>{{ etape | escape }}</li>
+        {%- endfor %}
+      </ol>
+      {%- endif %}
+      {%- if offre.note %}
+      <p class="tarif__note">{{ offre.note | escape }}</p>
+      {%- endif %}
+    </div>
+    <p class="tarif__prix">
+      {%- if offre.ancien_prix %}<s><span class="invisible">au lieu de </span>{{ offre.ancien_prix | escape }}</s> {% endif -%}
+      {%- if offre.avant_prix %}<span class="tarif__avant">{{ offre.avant_prix | escape }}</span> {% endif -%}
+      <strong>{{ offre.prix | escape }}</strong>
+      {%- if offre.unite %} <span class="tarif__unite">{{ offre.unite | escape }}</span>{% endif -%}
+      {%- if offre.total %} <span class="tarif__total">{{ offre.total | escape }}</span>{% endif -%}
+    </p>
+    <a class="bouton bouton--compact" href="{{ offre.lien }}" rel="noopener">{{ offre.bouton | default: "Acheter" | escape }}<span class="invisible"> : {{ offre.titre | escape }}</span></a>
+  </li>
+  {%- endfor %}
+</ul>

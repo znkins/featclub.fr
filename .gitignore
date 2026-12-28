@@ -1,0 +1,8 @@
+# Site généré et caches de Jekyll
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+
+# Dépendances de l'outil photo
+node_modules

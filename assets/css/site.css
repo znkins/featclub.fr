@@ -1,0 +1,1320 @@
+/* ==========================================================================
+   FEATCLUB : feuille de style unique du site.
+
+   1. Polices et repères     4. Composants
+   2. Base                   5. Blocs propres à une page
+   3. Structure              6. Mouvement et impression
+
+   Deux règles tiennent l'ensemble :
+   - l'orange signe la marque (autocollants, accents), le vert porte les
+     actions (boutons) et les grands aplats ;
+   - les formes rondes sont réservées aux autocollants et aux boutons, le
+     contenu (photos, tarifs, encadrés) reste à angles droits.
+   ========================================================================== */
+
+/* 1. Polices et repères
+   ========================================================================== */
+
+@font-face {
+  font-family: "League Spartan";
+  src: url("../fonts/league-spartan.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Contrail One";
+  src: url("../fonts/contrail-one.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  /* Couleurs de la marque */
+  --orange: #fc5c00;
+  --vert: #1f7d6c;
+  --vert-fonce: #0c6153;
+
+  /* Neutres et teintes d'appui */
+  --encre: #0b2a25;
+  --encre-douce: #45605a;
+  --papier: #fff;
+  --brume: #f2f5f4;
+  --menthe: #d5ebe5; /* Small Group Training */
+  --peche: #ffe1ce;  /* Personal Training */
+  --trait: #cbd8d4;
+
+  /* Typographie */
+  --police-texte: "League Spartan", "Avenir Next", "Century Gothic", system-ui, sans-serif;
+  --police-titre: "Contrail One", "Arial Narrow", Impact, sans-serif;
+  --taille-texte: clamp(1.125rem, 1.06rem + 0.28vw, 1.25rem);
+  --taille-petit: 0.9em;
+  --taille-h3: 1.3em;
+  --taille-h2: clamp(2rem, 1.45rem + 2.4vw, 3.25rem);
+  --taille-h1: clamp(2.5rem, 1.5rem + 4.6vw, 5rem);
+
+  /* Espacements */
+  --marge: clamp(1.25rem, 0.6rem + 2.6vw, 2.5rem);
+  --rythme: clamp(3rem, 2rem + 4.5vw, 6rem);
+  --largeur: 75rem;
+}
+
+/* 2. Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--encre);
+  font-family: var(--police-texte);
+  font-size: var(--taille-texte);
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+img,
+svg,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  text-wrap: balance;
+}
+
+h2 {
+  font: 400 var(--taille-h2) / 1 var(--police-titre);
+  text-transform: uppercase;
+  color: var(--vert-fonce);
+  margin-bottom: 0.45em;
+}
+
+h3 {
+  font-size: var(--taille-h3);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 1.6em 0 0.4em;
+}
+
+p,
+ul,
+ol,
+dl,
+figure,
+blockquote,
+address {
+  margin: 0 0 1em;
+}
+
+address {
+  font-style: normal;
+}
+
+ul[role="list"] {
+  list-style: none;
+  padding: 0;
+}
+
+a {
+  color: var(--vert-fonce);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 0.14em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+strong {
+  font-weight: 700;
+}
+
+/* Le ® de FEATCLUB® dans un titre : la police de titrage le dessine trop grand. */
+h2 sup {
+  font-size: 0.5em;
+  line-height: 0;
+  vertical-align: 0.75em;
+}
+
+.invisible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.evitement {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  background: var(--papier);
+  font-weight: 700;
+}
+
+.evitement:focus {
+  top: 0.5rem;
+}
+
+/* 3. Structure
+   ========================================================================== */
+
+.conteneur {
+  width: min(100% - 2 * var(--marge), var(--largeur));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--rythme);
+}
+
+.section--brume {
+  background: var(--brume);
+}
+
+.section--verte {
+  background: var(--vert);
+  color: #fff;
+}
+
+.section--verte h2,
+.section--verte a:not(.bouton) {
+  color: #fff;
+}
+
+.section--verte :focus-visible,
+.pied :focus-visible,
+.vitrine :focus-visible {
+  outline-color: #fff;
+}
+
+/* Colonne de lecture : jamais plus de 70 signes par ligne. */
+.lecture {
+  max-width: 42rem;
+}
+
+.section--sans-bas {
+  padding-bottom: 0;
+}
+
+.espace-haut {
+  margin-top: 2.5rem;
+}
+
+.deux-colonnes + .formats,
+.deux-colonnes + .depliant {
+  margin-top: 2rem;
+}
+
+.deux-colonnes {
+  display: grid;
+  gap: 0.5rem var(--marge);
+}
+
+@media (min-width: 56rem) {
+  .deux-colonnes {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--marge);
+    align-items: start;
+  }
+}
+
+/* Bandeau d'annonce */
+.annonce {
+  margin: 0;
+  padding: 0.6rem var(--marge) 0.45rem;
+  background: var(--vert-fonce);
+  color: #fff;
+  font-size: var(--taille-petit);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* En-tête et menu */
+.entete {
+  background: var(--papier);
+  border-bottom: 1px solid var(--trait);
+}
+
+.entete__barre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  min-height: 4.5rem;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block: 0.5rem;
+  color: var(--vert);
+  text-decoration: none;
+}
+
+.marque {
+  width: auto;
+  height: 2.4rem;
+  aspect-ratio: 468 / 522;
+  fill: var(--orange);
+}
+
+.logo__nom {
+  font: 400 1.9rem / 1 var(--police-titre);
+  text-transform: uppercase;
+}
+
+.logo--clair {
+  color: #fff;
+}
+
+.menu ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(0.9rem, 0.2rem + 1.4vw, 1.75rem);
+  margin: 0;
+}
+
+.menu a {
+  display: block;
+  padding: 0.55rem 0 0.35rem;
+  border-bottom: 3px solid transparent;
+  color: var(--encre);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.menu a:hover,
+.menu a[aria-current="page"] {
+  border-bottom-color: var(--orange);
+}
+
+.menu-bouton {
+  display: none;
+  padding: 0.6rem 1.1rem 0.45rem;
+  border: 2px solid var(--encre);
+  border-radius: 999px;
+  background: none;
+  color: var(--encre);
+  font: 700 1rem / 1 var(--police-texte);
+  cursor: pointer;
+}
+
+.menu-bouton[aria-expanded="true"] {
+  background: var(--encre);
+  color: #fff;
+}
+
+@media (max-width: 65.99rem) {
+  .menu {
+    flex-basis: 100%;
+    padding-bottom: 0.75rem;
+  }
+
+  .menu ul {
+    display: block;
+  }
+
+  .menu a {
+    padding: 0.8rem 0 0.6rem;
+    border-bottom: 1px solid var(--trait);
+    font-size: 1.15rem;
+  }
+
+  .menu a[aria-current="page"] {
+    color: var(--vert-fonce);
+  }
+
+  /* Avec JavaScript, le menu se replie derrière le bouton. */
+  .js .menu-bouton {
+    display: block;
+  }
+
+  .js .menu:not(.menu--ouvert) {
+    display: none;
+  }
+}
+
+/* Pied de page */
+.pied {
+  padding-block: var(--rythme) 2rem;
+  background: var(--vert-fonce);
+  color: #fff;
+}
+
+.pied a {
+  color: #fff;
+}
+
+.pied__grille {
+  display: grid;
+  gap: 2rem var(--marge);
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+}
+
+.pied__marque .logo {
+  margin-bottom: 0.5rem;
+}
+
+.pied__titre {
+  margin: 0 0 0.6rem;
+  color: #fff;
+  font: 400 1.35rem / 1 var(--police-titre);
+}
+
+.horaires {
+  margin: 0;
+}
+
+.horaires div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 18rem;
+}
+
+.horaires dd {
+  margin: 0;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pied__liens {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgb(255 255 255 / 0.3);
+}
+
+.pied__liens ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.75rem;
+  margin: 0;
+}
+
+.pied__liens a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pied__liens a:hover {
+  text-decoration: underline;
+}
+
+.pied__liens--discrets {
+  margin-top: 1rem;
+  padding-top: 0;
+  border: 0;
+  font-size: var(--taille-petit);
+}
+
+.pied__liens--discrets a {
+  font-weight: 400;
+}
+
+.pied__mention {
+  margin: 2rem 0 0;
+  font-size: var(--taille-petit);
+  opacity: 0.85;
+}
+
+/* 4. Composants
+   ========================================================================== */
+
+/* Autocollant : le titre de marque, orange, légèrement penché, avec son
+   étiquette verte en contrebas. */
+.autocollant {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0 0 1.25rem;
+  transform: rotate(-2deg);
+  transform-origin: left center;
+}
+
+.autocollant__titre {
+  /* La largeur épouse la ligne la plus longue : les retours à la ligne se
+     décident dans le titre (balise <br>), pas au hasard de l'écran. */
+  width: max-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.3em 0.5em 0.24em;
+  border-radius: 0.32em;
+  background: var(--orange);
+  color: #fff;
+  font: 400 var(--taille-h1) / 0.94 var(--police-titre);
+  text-transform: uppercase;
+}
+
+.autocollant__etiquette {
+  position: relative;
+  margin: -0.5em 0 0 1.2em;
+  padding: 0.44em 0.7em 0.36em;
+  border-radius: 0.5em;
+  background: var(--vert);
+  color: #fff;
+  font: 400 clamp(1rem, 0.8rem + 0.9vw, 1.5rem) / 1 var(--police-titre);
+  text-transform: uppercase;
+}
+
+.autocollant--petit .autocollant__titre {
+  font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem);
+}
+
+.autocollant--petit .autocollant__etiquette {
+  font-size: 1rem;
+}
+
+/* Boutons */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.95em 1.5em 0.75em;
+  border: 2px solid var(--vert);
+  border-radius: 999px;
+  background: var(--vert);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.bouton:hover {
+  border-color: var(--vert-fonce);
+  background: var(--vert-fonce);
+}
+
+.bouton--contour {
+  border-color: var(--vert-fonce);
+  background: transparent;
+  color: var(--vert-fonce);
+}
+
+.bouton--contour:hover {
+  color: #fff;
+}
+
+.bouton--clair {
+  border-color: #fff;
+  background: #fff;
+  color: var(--vert-fonce);
+}
+
+.bouton--clair:hover {
+  border-color: var(--encre);
+  background: var(--encre);
+  color: #fff;
+}
+
+.bouton--compact {
+  padding: 0.8em 1.25em 0.6em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+}
+
+/* Chapeau : première phrase d'une page ou d'une section. */
+.chapeau {
+  max-width: 36rem;
+  font-size: 1.2em;
+  line-height: 1.4;
+}
+
+/* Vitrine : grande photo de l'accueil, autocollant posé dessus. */
+.vitrine {
+  display: grid;
+  background: var(--encre);
+  overflow: clip;
+}
+
+.vitrine > * {
+  grid-area: 1 / 1;
+}
+
+.vitrine__photo {
+  width: 100%;
+  height: 100%;
+  min-height: clamp(27rem, 76svh, 44rem);
+  object-fit: cover;
+  object-position: 3% 50%;
+}
+
+.vitrine__contenu {
+  z-index: 1;
+  align-self: end;
+  padding-block: 2rem clamp(1.75rem, 1rem + 3vw, 3.5rem);
+}
+
+.vitrine .actions {
+  margin-top: 0.5rem;
+}
+
+/* Entrée de page : autocollant, chapeau et boutons, avec une photo en regard. */
+.entree {
+  padding-block: clamp(2rem, 1rem + 4vw, 4.5rem);
+  background: var(--brume);
+  overflow: clip;
+}
+
+.entree__grille {
+  display: grid;
+  gap: 2rem var(--marge);
+  align-items: center;
+}
+
+.entree__photo img {
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+}
+
+@media (min-width: 60rem) {
+  .entree--photo .entree__grille {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+
+  .entree__photo img {
+    aspect-ratio: 4 / 5;
+    max-height: 38rem;
+  }
+}
+
+/* Les deux formats : Personal Training (pêche) et Small Group (menthe). */
+.formats {
+  display: grid;
+  gap: var(--marge);
+}
+
+@media (min-width: 50rem) {
+  .formats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.format {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.format__photo {
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.format__corps {
+  padding: 1.5rem 1.5rem 0.75rem;
+  background: var(--peche);
+}
+
+.format--sgt .format__corps {
+  background: var(--menthe);
+}
+
+.format--pt .format__photo {
+  object-position: 50% 78%;
+}
+
+.format__titre {
+  margin: 0 0 0.3em;
+  font: 400 clamp(1.8rem, 1.4rem + 1.4vw, 2.5rem) / 1 var(--police-titre);
+  text-transform: uppercase;
+}
+
+.format__titre a {
+  color: var(--encre);
+  text-decoration: none;
+}
+
+.format__titre a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.format:hover .format__titre a {
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+}
+
+.format:focus-within {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.format__titre a:focus-visible {
+  outline: none;
+}
+
+.format__essai {
+  margin-bottom: 0.4em;
+}
+
+.format__essai strong {
+  font: 400 1.5em / 1 var(--police-titre);
+  margin-left: 0.2em;
+}
+
+.format__suite {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 0.14em;
+  text-underline-offset: 0.2em;
+}
+
+/* Cartes photo : une image et un petit autocollant qui la nomme. */
+.cartes-photo {
+  display: grid;
+  gap: var(--marge);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  margin: 0;
+}
+
+.carte-photo {
+  position: relative;
+  display: grid;
+  overflow: clip;
+  color: inherit;
+  text-decoration: none;
+}
+
+.carte-photo > * {
+  grid-area: 1 / 1;
+}
+
+.carte-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.carte-photo .autocollant {
+  align-self: end;
+  justify-self: start;
+  margin: 0 1rem 1.25rem;
+}
+
+.carte-photo:hover .autocollant__titre {
+  background: var(--encre);
+}
+
+/* Tarifs : une ligne par offre, teintée selon le format. */
+.tarifs {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+}
+
+.tarif {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+  padding: 1.15rem 1.25rem 1rem;
+  background: var(--papier);
+  box-shadow: inset 0 0 0 1px var(--trait);
+}
+
+.tarif--sgt,
+.tarif--pt,
+.tarif--pt-duo {
+  box-shadow: none;
+}
+
+.tarif--sgt {
+  background: var(--menthe);
+}
+
+.tarif--pt,
+.tarif--pt-duo {
+  background: var(--peche);
+}
+
+.tarif__texte {
+  grid-column: 1 / -1;
+}
+
+.tarif__titre {
+  display: inline;
+  margin: 0 0.5rem 0 0;
+  font-size: 1.2em;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.vignette {
+  display: inline-block;
+  margin: 0 0 0.25rem;
+  padding: 0.42em 0.6em 0.32em;
+  border-radius: 0.45em;
+  background: var(--papier);
+  color: var(--vert-fonce);
+  font: 400 0.85em / 1 var(--police-titre);
+  text-transform: uppercase;
+  vertical-align: 0.15em;
+  transform: rotate(-2deg);
+}
+
+.tarif__conditions,
+.tarif__etapes,
+.tarif__note {
+  max-width: 44rem;
+  margin: 0.3rem 0 0;
+  color: var(--encre-douce);
+  font-size: var(--taille-petit);
+  line-height: 1.4;
+}
+
+.tarif__etapes {
+  padding-left: 1.3em;
+}
+
+.tarif__prix {
+  margin: 0;
+  line-height: 1.15;
+}
+
+.tarif__prix strong {
+  font: 400 2em / 1 var(--police-titre);
+  white-space: nowrap;
+}
+
+.tarif__prix s {
+  margin-right: 0.2em;
+  color: var(--encre-douce);
+  font: 400 1.2em / 1 var(--police-titre);
+  white-space: nowrap;
+}
+
+.tarif__unite,
+.tarif__avant {
+  display: block;
+  font-size: var(--taille-petit);
+  font-weight: 600;
+}
+
+.tarif__total {
+  display: block;
+  color: var(--encre-douce);
+  font-size: var(--taille-petit);
+}
+
+@media (min-width: 48rem) {
+  .tarif {
+    grid-template-columns: 1fr minmax(10rem, auto) auto;
+  }
+
+  .tarif__texte {
+    grid-column: auto;
+  }
+
+  .tarif__prix {
+    max-width: 15rem;
+    text-align: right;
+  }
+}
+
+.tarifs + h3,
+.tarifs + .sous-titre {
+  margin-top: 2.5rem;
+}
+
+.sous-titre {
+  margin: 0;
+  color: var(--encre-douce);
+  font-weight: 600;
+}
+
+/* Avis : une rangée qui défile à l'horizontale. */
+.avis__tete {
+  margin-bottom: 1.5rem;
+}
+
+.avis__etoiles {
+  margin-right: 0.3em;
+  color: var(--orange);
+  letter-spacing: 0.08em;
+}
+
+.avis .avis__liste {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(82%, 24rem);
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.25rem max(var(--marge), (100% - var(--largeur)) / 2) 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: max(var(--marge), (100% - var(--largeur)) / 2);
+}
+
+.avis__carte {
+  display: flex;
+  padding: 1.5rem 1.5rem 1.25rem;
+  background: var(--brume);
+  scroll-snap-align: start;
+}
+
+.avis__carte figure {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.avis__carte blockquote {
+  flex: 1;
+  margin: 0;
+  line-height: 1.45;
+}
+
+.avis__carte figcaption {
+  font-weight: 700;
+}
+
+/* Portrait de coach avec sa citation. */
+.coach {
+  display: grid;
+  gap: 2rem var(--marge);
+  margin: 0;
+}
+
+.coach__portrait {
+  position: relative;
+  max-width: 22rem;
+}
+
+.coach__portrait img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.coach__prenom {
+  position: absolute;
+  left: 1rem;
+  bottom: -0.9rem;
+  margin: 0;
+  padding: 0.34em 0.6em 0.26em;
+  border-radius: 0.36em;
+  background: var(--orange);
+  color: #fff;
+  font: 400 clamp(1.6rem, 1.3rem + 1vw, 2.1rem) / 1 var(--police-titre);
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+}
+
+.coach blockquote {
+  align-self: end;
+  margin: 0;
+  font-size: clamp(1.2rem, 1.05rem + 0.7vw, 1.5rem);
+  line-height: 1.4;
+}
+
+.coach blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.coach figcaption {
+  align-self: start;
+}
+
+.coach figcaption p:first-child {
+  font-weight: 700;
+}
+
+@media (min-width: 48rem) {
+  .coach {
+    grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+    grid-template-rows: 1fr auto 1fr;
+    row-gap: 1rem;
+  }
+
+  .coach__portrait {
+    grid-row: 1 / -1;
+  }
+
+  .coach blockquote {
+    grid-row: 2;
+  }
+
+  .coach figcaption {
+    grid-row: 3;
+  }
+}
+
+/* Dépliant : texte long, replié par défaut. */
+.depliant {
+  border-block: 2px solid var(--encre);
+}
+
+.depliant summary {
+  position: relative;
+  padding: 1.1rem 3rem 0.9rem 0;
+  font-size: 1.15em;
+  font-weight: 700;
+  line-height: 1.25;
+  list-style: none;
+  cursor: pointer;
+}
+
+.depliant summary::-webkit-details-marker {
+  display: none;
+}
+
+.depliant summary::after {
+  content: "+";
+  position: absolute;
+  right: 0.25rem;
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--orange);
+  font: 400 2.2rem / 1 var(--police-titre);
+}
+
+.depliant[open] summary::after {
+  content: "–";
+}
+
+.depliant__corps {
+  max-width: 44rem;
+  padding-bottom: 1.5rem;
+}
+
+.depliant__corps h3:first-child {
+  margin-top: 0.5rem;
+}
+
+/* Bloc « Une question ? » */
+.question {
+  display: grid;
+  gap: 1rem var(--marge);
+  align-items: center;
+}
+
+.question h2 {
+  margin-bottom: 0.2em;
+}
+
+.question p {
+  margin-bottom: 0;
+}
+
+.question .actions {
+  margin-top: 0;
+}
+
+@media (min-width: 56rem) {
+  .question {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+/* Carte chargée à la demande. */
+.carte {
+  display: grid;
+  min-height: 18rem;
+  background: var(--menthe);
+}
+
+.carte__bouton {
+  place-self: center;
+  padding: 0.95em 1.5em 0.75em;
+  border: 2px solid var(--vert-fonce);
+  border-radius: 999px;
+  background: var(--papier);
+  color: var(--vert-fonce);
+  font: 700 1rem / 1.1 var(--police-texte);
+  cursor: pointer;
+}
+
+.carte__bouton:hover {
+  background: var(--vert-fonce);
+  color: #fff;
+}
+
+.carte iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 22rem;
+  border: 0;
+}
+
+/* Galerie de photos */
+.galerie {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  margin: 1.5rem 0 0;
+}
+
+.galerie img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.photo-large img {
+  width: 100%;
+  max-height: 34rem;
+  object-fit: cover;
+}
+
+/* 5. Blocs propres à une page
+   ========================================================================== */
+
+/* Accueil : le manifeste, en grand. */
+.manifeste {
+  display: grid;
+  gap: 2rem var(--marge);
+  align-items: center;
+}
+
+.manifeste__mots {
+  margin: 0;
+  font: 400 clamp(2.75rem, 1.6rem + 6vw, 6rem) / 0.95 var(--police-titre);
+  text-transform: uppercase;
+}
+
+.manifeste__mots span {
+  display: block;
+}
+
+.manifeste__texte {
+  max-width: 34rem;
+}
+
+@media (min-width: 56rem) {
+  .manifeste {
+    grid-template-columns: auto 1fr;
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+}
+
+/* Le Studio : les qualités physiques travaillées. */
+.qualites {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--vert);
+  font: 400 clamp(1.6rem, 1.2rem + 1.8vw, 2.6rem) / 1.05 var(--police-titre);
+  text-transform: uppercase;
+}
+
+/* Small Group Training : les cours. */
+.cours {
+  display: grid;
+  gap: var(--marge) 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cours__carte {
+  display: flex;
+  flex-direction: column;
+  background: var(--papier);
+}
+
+.cours__tete {
+  position: relative;
+  padding: 1.25rem 1.25rem 1.5rem;
+  background: var(--orange);
+  color: #fff;
+}
+
+.cours__tete .vignette {
+  position: absolute;
+  right: 0.75rem;
+  top: -0.7rem;
+  margin: 0;
+  font-size: 0.95rem;
+  transform: rotate(3deg);
+}
+
+.cours__nom {
+  margin: 0;
+  font: 400 clamp(2rem, 1.7rem + 1vw, 2.4rem) / 1 var(--police-titre);
+  text-transform: uppercase;
+}
+
+.cours__surnom {
+  display: inline-block;
+  margin: -0.8rem 0 0 1.25rem;
+  padding: 0.42em 0.7em 0.34em;
+  border-radius: 0.5em;
+  background: var(--vert);
+  color: #fff;
+  font: 400 1.05rem / 1 var(--police-titre);
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+  align-self: flex-start;
+}
+
+.cours__points {
+  margin: 0;
+  padding: 1rem 1.25rem 1.5rem 2.4rem;
+}
+
+.cours__points li + li {
+  margin-top: 0.5rem;
+}
+
+.cours__points li::marker {
+  color: var(--orange);
+}
+
+/* Small Group Training : planning de réservation (widget bsport). */
+.planning {
+  min-height: 12rem;
+  margin-top: 1.5rem;
+}
+
+/* Contact : coordonnées. */
+.coordonnees {
+  display: grid;
+  gap: 2rem var(--marge);
+}
+
+.coordonnees h2 {
+  font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem);
+}
+
+@media (min-width: 56rem) {
+  .coordonnees {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Pages de texte long (CGV, mentions légales). */
+.texte {
+  max-width: 46rem;
+  padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) var(--rythme);
+}
+
+.texte h1 {
+  margin-bottom: 0.6em;
+  color: var(--vert-fonce);
+  font: 400 clamp(2.1rem, 1.6rem + 2.2vw, 3.4rem) / 1 var(--police-titre);
+  text-transform: uppercase;
+}
+
+.texte h2 {
+  margin: 2.2em 0 0.5em;
+  font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+}
+
+.texte h3 {
+  margin-top: 2em;
+}
+
+.texte h4 {
+  margin: 1.6em 0 0.4em;
+  font-size: 1.1em;
+}
+
+.texte li + li {
+  margin-top: 0.25em;
+}
+
+/* Documents sans grandes parties (CGV) : les articles numérotés gardent un
+   titre sobre, comme dans les mentions légales. */
+.texte--simple h2 {
+  margin-top: 2em;
+  color: inherit;
+  font: 700 var(--taille-h3) / 1.2 var(--police-texte);
+  text-transform: none;
+}
+
+.texte--simple h3 {
+  margin-top: 1.6em;
+  font-size: 1.1em;
+}
+
+/* Page introuvable */
+.introuvable {
+  padding-block: var(--rythme);
+}
+
+/* 6. Mouvement et impression
+   ========================================================================== */
+
+/* Un seul mouvement d'entrée : l'autocollant de l'accueil se pose sur la photo. */
+@keyframes poser {
+  from {
+    opacity: 0;
+    transform: rotate(-9deg) scale(1.18);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vitrine .autocollant {
+    animation: poser 0.45s 0.15s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .bouton {
+    transition: none;
+  }
+}
+
+@media print {
+  .annonce,
+  .entete,
+  .pied,
+  .evitement {
+    display: none;
+  }
+}

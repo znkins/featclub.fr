@@ -1,0 +1,19 @@
+# Fichier généré par tools/images.mjs : ne pas modifier à la main.
+back-to-basics: { w: 1920, h: 1359, l: [640, 1280, 1920] }
+coach-hava: { w: 960, h: 1200, l: [480, 960] }
+coach-pierre-yves: { w: 777, h: 955, l: [480, 777] }
+coach-simon: { w: 960, h: 1280, l: [480, 960] }
+events-1km: { w: 1440, h: 1734, l: [480, 960, 1440] }
+events-equipe: { w: 1920, h: 1440, l: [640, 1280, 1920] }
+events-holi: { w: 1200, h: 800, l: [640, 1200] }
+events-nuit: { w: 965, h: 602, l: [640, 965] }
+events-we-run: { w: 1080, h: 1440, l: [480, 960, 1080] }
+groupe-studio: { w: 1440, h: 1800, l: [480, 960, 1440] }
+nutrition: { w: 1920, h: 614, l: [640, 1280, 1920] }
+run-club: { w: 1920, h: 1280, l: [640, 1280, 1920] }
+run-depart: { w: 1920, h: 1280, l: [640, 1280, 1920] }
+seance-coach: { w: 1170, h: 1490, l: [480, 960, 1170] }
+studio: { w: 2560, h: 1378, l: [640, 1280, 1920, 2560] }
+studio-kettlebell: { w: 1440, h: 2160, l: [480, 960, 1440] }
+studio-miroir: { w: 1440, h: 1920, l: [480, 960, 1440] }
+studio-rameur: { w: 1440, h: 1920, l: [480, 960, 1440] }

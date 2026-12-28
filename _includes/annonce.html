@@ -1,0 +1,7 @@
+{%- assign annonce = site.data.studio.annonce -%}
+{%- if annonce.texte and annonce.texte != "" -%}
+<p class="annonce" id="annonce"{% if annonce.fin %} data-fin="{{ annonce.fin | date: '%Y-%m-%d' }}"{% endif %}>{{ annonce.texte | escape }}</p>
+{%- if annonce.fin %}
+<script>(function(a){if(new Date()>new Date(a.dataset.fin+"T23:59:59"))a.remove()})(document.getElementById("annonce"));</script>
+{%- endif -%}
+{%- endif -%}

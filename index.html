@@ -1,0 +1,101 @@
+---
+layout: default
+title: FEATCLUB
+titre_seo: FEATCLUB | Back to Basics
+description: "Revenir à l'essentiel. FEATCLUB Studio : studio de coaching à Boulogne-Billancourt, Run Club et Events."
+---
+<section class="vitrine">
+  {% include img.html src="studio" alt="Le studio FEATCLUB : l'enseigne au mur, les sangles de suspension, les sacs de frappe et les haltères" sizes="100vw" class="vitrine__photo" prioritaire=true %}
+  <div class="conteneur vitrine__contenu">
+    <div class="autocollant">
+      <h1 class="autocollant__titre">Bouger mieux<br>pour être mieux</h1>
+      <p class="autocollant__etiquette">Studio de coaching à Boulogne-Billancourt</p>
+    </div>
+    <p class="actions">
+      <a class="bouton bouton--clair" href="{{ '/pages/personal-training' | relative_url }}">Réserver un Personal Training</a>
+      <a class="bouton bouton--clair" href="{{ '/pages/small-group-training' | relative_url }}">Réserver un Small Group Training</a>
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="conteneur deux-colonnes">
+    <h2>Coaching sportif à Boulogne-Billancourt</h2>
+    <div class="lecture">
+      <p class="chapeau">FEATCLUB Studio est un espace de coaching sportif dédié à celles et ceux qui souhaitent reprendre le sport, améliorer leur condition physique ou atteindre des objectifs de performance, accompagnés de coachs sportifs certifiés.</p>
+      <p>Au Studio, chaque membre bénéficie d'un accompagnement personnalisé, adapté à son niveau, ses objectifs et son rythme. Notre approche repose sur une méthodologie fonctionnelle, un encadrement professionnel et une attention particulière portée à la programmation et à la sécurité.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--brume" aria-labelledby="titre-formats">
+  <div class="conteneur">
+    <h2 id="titre-formats">Choisir ma séance</h2>
+    {% include formats.html %}
+    <p class="actions"><a class="bouton bouton--contour" href="{{ '/pages/offres' | relative_url }}">Voir toutes les offres</a></p>
+  </div>
+</section>
+
+<section class="section section--verte" aria-labelledby="titre-marque">
+  <div class="conteneur manifeste">
+    <p class="manifeste__mots"><span>Bouger.</span> <span>Respirer.</span> <span>Se retrouver.</span> <span>Recommencer.</span></p>
+    <div class="manifeste__texte">
+      <h2 id="titre-marque">FEATCLUB<sup>®</sup>, c'est quoi ?</h2>
+      <p>FEATCLUB® est une communauté qui agit pour remettre l'essentiel au centre : le bien-être et la longévité.</p>
+      <p>Nous croyons aux actions simples et régulières pour prendre soin de sa santé, individuellement et collectivement. Parce que ce sont souvent les choses simples qui font la différence dans le temps.</p>
+      <p class="actions"><a class="bouton bouton--clair" href="{{ site.data.studio.instagram }}" rel="noopener">Suivre l'actualité sur Instagram</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titre-decouvrir">
+  <div class="conteneur">
+    <h2 id="titre-decouvrir">Découvrir</h2>
+    <ul class="cartes-photo" role="list">
+      <li>
+        <a class="carte-photo" href="{{ '/pages/qui-nous-sommes' | relative_url }}">
+          {% include img.html src="studio-kettlebell" alt="" sizes="(min-width: 60rem) 24rem, 90vw" %}
+          <span class="autocollant autocollant--petit">
+            <span class="autocollant__titre">Le Studio</span>
+            <span class="autocollant__etiquette">De coaching</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="carte-photo" href="{{ '/pages/feat-run-club-courir-en-groupe-progresser-ensemble' | relative_url }}">
+          {% include img.html src="run-club" alt="" sizes="(min-width: 60rem) 24rem, 90vw" %}
+          <span class="autocollant autocollant--petit">
+            <span class="autocollant__titre">Feat Run Club</span>
+            <span class="autocollant__etiquette">Ouvert à tous</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="carte-photo" href="{{ '/pages/events' | relative_url }}">
+          {% include img.html src="events-1km" alt="" sizes="(min-width: 60rem) 24rem, 90vw" %}
+          <span class="autocollant autocollant--petit">
+            <span class="autocollant__titre">Events</span>
+            <span class="autocollant__etiquette">Sportifs</span>
+          </span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+{% include avis.html %}
+
+<section class="section section--brume" aria-labelledby="titre-venir">
+  <div class="conteneur deux-colonnes">
+    <div>
+      <h2 id="titre-venir">Venir au studio</h2>
+      <address>{{ site.data.studio.adresse.rue }}<br>{{ site.data.studio.adresse.code_postal }} {{ site.data.studio.adresse.ville }}</address>
+      {% include horaires.html %}
+      <p class="actions">
+        <a class="bouton" href="{{ site.data.studio.adresse.itineraire }}" rel="noopener">Itinéraire</a>
+        <a class="bouton bouton--contour" href="{{ '/pages/contact' | relative_url }}">Contacter le studio</a>
+      </p>
+    </div>
+    {% include carte.html %}
+  </div>
+</section>

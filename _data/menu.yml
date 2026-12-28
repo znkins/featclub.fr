@@ -1,0 +1,27 @@
+# Menus du site. Ajouter, retirer ou réordonner une ligne suffit.
+
+principal:
+  - titre: Le Studio
+    url: /pages/qui-nous-sommes
+  - titre: Personal Training
+    url: /pages/personal-training
+  - titre: Small Group Training
+    url: /pages/small-group-training
+  - titre: Offres
+    url: /pages/offres
+  - titre: Run Club
+    url: /pages/feat-run-club-courir-en-groupe-progresser-ensemble
+  - titre: Events
+    url: /pages/events
+  - titre: Contact
+    url: /pages/contact
+
+informations:
+  - titre: Conditions générales de vente
+    url: /pages/conditions-generales-de-vente-politique-de-remboursement
+  - titre: Mentions légales et confidentialité
+    url: /pages/mentions-legales-et-politique-de-confidentialite
+  - titre: Supprimer un compte MY FEAT TRAINING
+    url: /pages/suppression-de-compte
+  - titre: Coordonnées
+    url: /policies/contact-information

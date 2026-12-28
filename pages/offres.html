@@ -1,0 +1,59 @@
+---
+permalink: /pages/offres
+title: Toutes nos offres
+titre_coupe: "Toutes<br>nos offres"
+titre_seo: Offres et tarifs | Personal Training et Small Group Training FEATCLUB
+description: "Découvrez les offres de coaching sportif FEATCLUB : Personal Training, Small Group Training et formules adaptées à vos objectifs et à votre rythme."
+chapeau: "Séances d'essai, packs, abonnements ou séance à l'unité : tous les tarifs du studio, avec l'achat en ligne."
+actions:
+  - titre: Découvrir le studio
+    url: "#decouvrir"
+  - titre: Small Group Training
+    url: "#small-group-training"
+  - titre: Personal Training
+    url: "#personal-training"
+  - titre: Drop-in
+    url: "#drop-in"
+---
+<section class="section" id="decouvrir" aria-labelledby="titre-decouvrir">
+  <div class="conteneur">
+    <h2 id="titre-decouvrir">Découvrir le studio</h2>
+    <p class="sous-titre">Pour les nouveaux membres</p>
+    {% include offres.html genre="essai" %}
+  </div>
+</section>
+
+<section class="section section--brume" id="small-group-training" aria-labelledby="titre-sgt">
+  <div class="conteneur">
+    <h2 id="titre-sgt">Small Group Training</h2>
+    <p class="sous-titre">Packs et abonnements. <a href="{{ '/pages/small-group-training' | relative_url }}">Voir les cours et le planning</a></p>
+    <h3>Packs</h3>
+    {% include offres.html famille="sgt" genre="pack" h="h4" %}
+    <h3>Abonnements mensuels</h3>
+    {% include offres.html famille="sgt" genre="abonnement-mensuel" h="h4" %}
+    <h3>Abonnements annuels</h3>
+    {% include offres.html famille="sgt" genre="abonnement-annuel" h="h4" %}
+  </div>
+</section>
+
+<section class="section" id="personal-training" aria-labelledby="titre-pt">
+  <div class="conteneur">
+    <h2 id="titre-pt">Personal Training</h2>
+    <p class="sous-titre"><a href="{{ '/pages/personal-training' | relative_url }}">Voir le coaching individuel</a></p>
+    <h3>Packs individuels</h3>
+    {% include offres.html famille="pt" genre="pack" h="h4" %}
+    <h3>Packs duo</h3>
+    {% include offres.html famille="pt-duo" genre="pack" h="h4" %}
+  </div>
+</section>
+
+<section class="section section--brume" id="drop-in" aria-labelledby="titre-drop-in">
+  <div class="conteneur">
+    <h2 id="titre-drop-in">Drop-in</h2>
+    <p class="sous-titre">Séance à l'unité</p>
+    {% include offres.html genre="drop-in" %}
+    <p class="lecture espace-haut">Réservation, annulation, suspension et résiliation : les règles sont détaillées dans les <a href="{{ '/pages/conditions-generales-de-vente-politique-de-remboursement' | relative_url }}">conditions générales de vente</a>.</p>
+  </div>
+</section>
+
+{% include avis.html %}

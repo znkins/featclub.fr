@@ -1,0 +1,25 @@
+# Réglages de Jekyll, le générateur de site intégré à GitHub Pages.
+# Le contenu se modifie ailleurs : _data/ (studio, offres, avis, menu) et pages/.
+
+title: FEATCLUB
+lang: fr
+
+# « url » et « baseurl » sont volontairement absents : GitHub Pages les fournit
+# seul, d'abord pour l'adresse provisoire en github.io, puis pour
+# www.featclub.fr une fois le domaine branché. Rien à changer ici ce jour-là.
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+
+# Aucune extension : le site se construit à l'identique sur GitHub et en local.
+plugins: []
+
+defaults:
+  - scope: { path: "" }
+    values: { layout: page }
+
+exclude:
+  - README.md
+  - tools

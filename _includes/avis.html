@@ -1,0 +1,21 @@
+{%- assign avis = site.data.avis -%}
+<section class="section avis" aria-labelledby="titre-avis">
+  <div class="conteneur avis__tete">
+    <h2 id="titre-avis">Les avis des Featers</h2>
+    <p class="avis__note">
+      <span class="avis__etoiles" aria-hidden="true">★★★★★</span>
+      <strong>{{ avis.note }} sur 5</strong> sur Google, d'après {{ avis.nombre }} avis vérifiés.
+      <a href="{{ avis.lien }}" rel="noopener">Voir sur Google</a>
+    </p>
+  </div>
+  <ul class="avis__liste" role="list" tabindex="0" aria-label="Avis Google, liste à faire défiler">
+    {%- for a in avis.liste %}
+    <li class="avis__carte">
+      <figure>
+        <blockquote><p>{{ a.texte | escape }}</p></blockquote>
+        <figcaption>{{ a.auteur | escape }}</figcaption>
+      </figure>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>

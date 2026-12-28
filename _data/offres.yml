@@ -1,0 +1,356 @@
+# Toutes les offres du site. Les pages piochent ici : changer un prix ou une
+# condition dans ce fichier le change partout.
+#
+# Pour chaque offre :
+#   id          nom court unique (sert de repère, ne s'affiche pas)
+#   famille     sgt | pt | pt-duo | run | nutrition
+#   genre       essai | pack | abonnement-mensuel | abonnement-annuel | drop-in | accompagnement
+#   titre       nom de l'offre
+#   prix        prix mis en avant ; « unite » le précise (par séance, par mois…)
+#   avant_prix  mention placée devant le prix, par exemple « à partir de » (facultatif)
+#   total       montant total, affiché en petit (facultatif)
+#   ancien_prix prix barré (facultatif)
+#   etiquette   petite mention en vignette (facultatif)
+#   conditions  phrases affichées sous le titre
+#   etapes      marche à suivre numérotée (facultatif)
+#   note        renvoi en petits caractères (facultatif)
+#   lien        page d'achat ou de réservation
+#   bouton      libellé du bouton, « Acheter » par défaut
+
+# ───────────── Small Group Training ─────────────
+
+- id: essai-sgt
+  famille: sgt
+  genre: essai
+  titre: Séance d'essai Small Group Training
+  prix: 10 €
+  etiquette: Nouveaux membres
+  conditions:
+    - Accès à 1 séance.
+    - Valable 1 mois à compter de la date d'achat.
+    - Réservé aux nouveaux membres, 1 achat maximum.
+  lien: https://backoffice.bsport.io/customer/payment/pass/738584/?membership=4167&force=true
+
+- id: back-at-feat
+  famille: sgt
+  genre: essai
+  titre: Pack Back at Feat, 3 Small Group Training
+  prix: 29 €
+  ancien_prix: 49 €
+  etiquette: Nouveaux membres
+  conditions:
+    - Accès à 3 séances, sans limite d'utilisation.
+    - Valable 1 mois à compter de la date d'achat.
+    - Réservé aux nouveaux membres, 1 achat maximum.
+  lien: https://backoffice.bsport.io/customer/payment/pass/683396/?membership=4167&force=true
+
+- id: sgt-pack-5
+  famille: sgt
+  genre: pack
+  titre: Pack 5 séances
+  prix: 27 €
+  unite: par séance
+  total: soit 135 €
+  conditions:
+    - Accès à 5 séances, sans limite d'utilisation.
+    - Valable 2 mois à compter de la date d'achat.
+  lien: https://backoffice.bsport.io/customer/payment/pass/691771/?membership=4167&force=true
+
+- id: sgt-pack-10
+  famille: sgt
+  genre: pack
+  titre: Pack 10 séances
+  prix: 24 €
+  unite: par séance
+  total: soit 240 €
+  conditions:
+    - Accès à 10 séances, sans limite d'utilisation.
+    - Valable 3 mois à compter de la date d'achat.
+  lien: https://backoffice.bsport.io/customer/payment/pass/681316/?membership=4167&force=true
+
+- id: sgt-pack-20
+  famille: sgt
+  genre: pack
+  titre: Pack 20 séances
+  prix: 21 €
+  unite: par séance
+  total: soit 420 €
+  conditions:
+    - Accès à 20 séances, sans limite d'utilisation.
+    - Valable 6 mois à compter de la date d'achat.
+  lien: https://backoffice.bsport.io/customer/payment/pass/691252/?membership=4167&force=true
+
+- id: sgt-abo-2
+  famille: sgt
+  genre: abonnement-mensuel
+  titre: Abonnement 2 séances par semaine
+  prix: 119 €
+  unite: par mois
+  conditions:
+    - Accès à 2 Small Group Training par semaine.
+    - Engagement de 4 mois, renouvellement automatique.
+    - Résiliation avec 1 mois de préavis.
+  lien: https://backoffice.bsport.io/checkout/4167/subscription/47469?force=true
+
+- id: sgt-abo-illimite
+  famille: sgt
+  genre: abonnement-mensuel
+  titre: Abonnement illimité
+  prix: 159 €
+  unite: par mois
+  conditions:
+    - Accès à 7 séances par semaine.
+    - Engagement de 4 mois, renouvellement automatique.
+    - Résiliation avec 1 mois de préavis.
+  lien: https://backoffice.bsport.io/checkout/4167/subscription/31717?force=true
+
+- id: sgt-abo-duo-2
+  famille: sgt
+  genre: abonnement-mensuel
+  titre: Abonnement duo, 2 séances par semaine et par personne
+  prix: 199 €
+  unite: par mois
+  conditions:
+    - Accès à 2 séances par semaine et par personne maximum.
+    - Engagement de 4 mois, renouvellement automatique.
+    - Résiliation avec 1 mois de préavis.
+  etapes:
+    - Acheter avec le compte principal.
+    - Envoyer l'e-mail du compte duo à hello@featclub.fr, ou passer au studio, pour activer le deuxième compte.
+  lien: https://backoffice.bsport.io/checkout/4167/subscription/43770?force=true
+
+- id: sgt-abo-duo-illimite
+  famille: sgt
+  genre: abonnement-mensuel
+  titre: Abonnement duo illimité
+  prix: 279 €
+  unite: par mois
+  conditions:
+    - Accès à 7 séances par semaine et par personne maximum.
+    - Engagement de 4 mois, renouvellement automatique.
+    - Résiliation avec 1 mois de préavis.
+  etapes:
+    - Acheter avec le compte principal.
+    - Envoyer l'e-mail du compte duo à hello@featclub.fr, ou passer au studio, pour activer le deuxième compte.
+  lien: https://backoffice.bsport.io/checkout/4167/subscription/43771?force=true
+
+- id: sgt-an-2
+  famille: sgt
+  genre: abonnement-annuel
+  titre: Abonnement 2 séances par semaine
+  prix: 1 190 €
+  unite: par an
+  total: équivalent à 99,17 € par mois
+  etiquette: Nouvelle offre
+  conditions:
+    - Accès à 2 séances par semaine.
+    - Engagement de 1 an, payable en 3 fois.
+  lien: https://backoffice.bsport.io/customer/payment/pass/785270/?membership=4167&force=true
+
+- id: sgt-an-illimite
+  famille: sgt
+  genre: abonnement-annuel
+  titre: Abonnement illimité
+  prix: 1 590 €
+  unite: par an
+  total: équivalent à 132,50 € par mois
+  etiquette: Nouvelle offre
+  conditions:
+    - Accès à 7 séances par semaine.
+    - Engagement de 1 an, payable en 3 fois.
+  lien: https://backoffice.bsport.io/customer/payment/pass/785269/?membership=4167&force=true
+
+- id: sgt-an-duo-2
+  famille: sgt
+  genre: abonnement-annuel
+  titre: Abonnement duo, 2 séances par semaine et par personne
+  prix: 1 990 €
+  unite: par an
+  total: équivalent à 82,91 € par mois et par personne
+  etiquette: Nouvelle offre
+  conditions:
+    - Accès à 2 séances par semaine et par personne maximum.
+    - Engagement de 1 an, payable en 3 fois.
+  etapes:
+    - Acheter avec le compte principal.
+    - Envoyer l'e-mail du compte duo à hello@featclub.fr, ou passer au studio, pour activer le deuxième compte.
+  lien: https://backoffice.bsport.io/customer/payment/pass/785218/?membership=4167&force=true
+
+- id: sgt-an-duo-illimite
+  famille: sgt
+  genre: abonnement-annuel
+  titre: Abonnement duo illimité
+  prix: 2 790 €
+  unite: par an
+  total: équivalent à 116,25 € par mois et par personne
+  etiquette: Nouvelle offre
+  conditions:
+    - Accès à 7 séances par semaine et par personne maximum.
+    - Engagement de 1 an, payable en 3 fois.
+  etapes:
+    - Acheter avec le compte principal.
+    - Envoyer l'e-mail du compte duo à hello@featclub.fr, ou passer au studio, pour activer le deuxième compte.
+  lien: https://backoffice.bsport.io/customer/payment/pass/785220/?membership=4167&force=true
+
+- id: sgt-drop-in
+  famille: sgt
+  genre: drop-in
+  titre: Drop-in Small Group Training
+  prix: 30 €
+  conditions:
+    - 1 séance de Small Group Training.
+    - Valable 1 mois à compter de la date d'achat.
+  lien: https://backoffice.bsport.io/customer/payment/pass/662718/?membership=4167&force=true
+
+# ───────────── Personal Training individuel ─────────────
+
+- id: essai-pt
+  famille: pt
+  genre: essai
+  titre: Séance d'essai Personal Training
+  prix: 49 €
+  etiquette: Offerte si achat d'un pack*
+  conditions:
+    - Accès à 1 séance.
+    - Valable 1 mois à compter de la date d'achat.
+    - Réservé aux nouveaux membres, 1 achat maximum.
+  note: "*Dans un délai de deux semaines."
+  lien: https://backoffice.bsport.io/customer/payment/private-pass/50175/?membership=4167&force=true
+
+- id: pt-pack-5
+  famille: pt
+  genre: pack
+  titre: Pack 5 séances
+  prix: 76 €
+  unite: par séance
+  total: soit 380 €
+  conditions:
+    - Accès à 5 séances, sans limite d'utilisation.
+    - Valable 2 mois à compter de la date d'achat.
+  lien: https://backoffice.bsport.io/customer/payment/private-pass/43644/?membership=4167&force=true
+
+- id: pt-pack-10
+  famille: pt
+  genre: pack
+  titre: Pack 10 séances
+  prix: 73 €
+  unite: par séance
+  total: soit 730 €
+  conditions:
+    - Accès à 10 séances, sans limite d'utilisation.
+    - Valable 3 mois à compter de la date d'achat.
+  lien: https://backoffice.bsport.io/customer/payment/private-pass/42222/?membership=4167&force=true
+
+- id: pt-pack-20
+  famille: pt
+  genre: pack
+  titre: Pack 20 séances
+  prix: 69 €
+  unite: par séance
+  total: soit 1 380 €
+  conditions:
+    - Accès à 20 séances, sans limite d'utilisation.
+    - Valable 6 mois à compter de la date d'achat.
+    - Payable en 3 fois.
+  lien: https://backoffice.bsport.io/customer/payment/private-pass/43574/?membership=4167&force=true
+
+- id: pt-drop-in
+  famille: pt
+  genre: drop-in
+  titre: Drop-in Personal Training
+  prix: 80 €
+  conditions:
+    - 1 séance de Personal Training.
+    - Valable 1 mois à compter de la date d'achat.
+  lien: https://backoffice.bsport.io/customer/payment/private-pass/42619/?membership=4167&force=true
+
+# ───────────── Personal Training duo ─────────────
+
+- id: pt-duo-pack-5
+  famille: pt-duo
+  genre: pack
+  titre: Pack 5 séances duo
+  prix: 60 €
+  unite: par séance et par personne
+  total: soit 600 €
+  conditions:
+    - Accès à 5 séances, à 120 € la séance.
+    - Sans limite d'utilisation.
+    - Valable 2 mois à compter de la date d'achat.
+  lien: https://backoffice.bsport.io/customer/payment/private-pass/43662/?membership=4167&force=true
+
+- id: pt-duo-pack-10
+  famille: pt-duo
+  genre: pack
+  titre: Pack 10 séances duo
+  prix: 55 €
+  unite: par séance et par personne
+  total: soit 1 100 €
+  conditions:
+    - Accès à 10 séances, à 110 € la séance.
+    - Sans limite d'utilisation.
+    - Valable 3 mois à compter de la date d'achat.
+    - Payable en 3 fois.
+  lien: https://backoffice.bsport.io/customer/payment/private-pass/43663/?membership=4167&force=true
+
+- id: pt-duo-pack-20
+  famille: pt-duo
+  genre: pack
+  titre: Pack 20 séances duo
+  prix: 50 €
+  unite: par séance et par personne
+  total: soit 2 000 €
+  conditions:
+    - Accès à 20 séances, à 100 € la séance.
+    - Sans limite d'utilisation.
+    - Valable 6 mois à compter de la date d'achat.
+    - Payable en 3 fois.
+  lien: https://backoffice.bsport.io/customer/payment/private-pass/43664/?membership=4167&force=true
+
+- id: pt-duo-drop-in
+  famille: pt-duo
+  genre: drop-in
+  titre: Drop-in Personal Training duo
+  prix: 65 €
+  unite: par personne
+  total: soit 130 €
+  conditions:
+    - 1 séance de Personal Training duo.
+    - Valable 1 mois à compter de la date d'achat.
+  lien: https://backoffice.bsport.io/customer/payment/private-pass/43667/?membership=4167&force=true
+
+# ───────────── Feat Run Club ─────────────
+
+- id: coaching-run
+  famille: run
+  genre: accompagnement
+  titre: Coaching Run
+  prix: 99 €
+  unite: par mois
+  conditions:
+    - Plan perso sur Nolio.
+    - 1 séance encadrée/semaine 100 €/séance.
+    - 2 Small Group Training par mois au Studio.
+    - "Facturation : le 5 de chaque mois (première facturation au prorata)."
+    - "Engagement : 2 facturations consécutives minimum."
+    - "Préavis de résiliation : 1 mois."
+  lien: https://backoffice.bsport.io/checkout/4167/subscription/39888?force=true
+
+# ───────────── Nutrition ─────────────
+
+- id: nutrition-mini
+  famille: nutrition
+  genre: accompagnement
+  titre: Mini check-up nutrition
+  prix: Offert
+  lien: https://tidycal.com/havasuchaitnutrition/15-minute-meeting-visio
+  bouton: En savoir plus
+
+- id: nutrition-coaching
+  famille: nutrition
+  genre: accompagnement
+  titre: Coaching nutrition
+  avant_prix: à partir de
+  prix: 80 €
+  lien: https://tidycal.com/havasuchaitnutrition/bilan-nutritionnel-visioconference-featclub
+  bouton: En savoir plus

@@ -1,0 +1,17 @@
+<header class="entete">
+  {% include annonce.html %}
+  <div class="conteneur entete__barre">
+    <a class="logo" href="{{ '/' | relative_url }}" aria-label="FEATCLUB, retour à l'accueil">
+      {% include marque.html %}
+      <span class="logo__nom">Featclub</span>
+    </a>
+    <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Navigation principale">
+      <ul role="list">
+        {%- for lien in site.data.menu.principal %}
+        <li><a href="{{ lien.url | relative_url }}"{% if page.url == lien.url %} aria-current="page"{% endif %}>{{ lien.titre | escape }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+  </div>
+</header>

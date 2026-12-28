@@ -1,0 +1,86 @@
+---
+permalink: /pages/personal-training
+title: Personal Training
+titre_coupe: "Personal<br>Training"
+etiquette: Suivi 100 % personnalisé
+titre_seo: Coaching individuel à Boulogne-Billancourt | Personal Training FEATCLUB
+description: "Coaching individuel 100 % personnalisé chez FEATCLUB Studio : objectifs, suivi sur mesure, progression sécurisée. Réservez votre première séance de Personal Training au studio."
+chapeau: "Reprenez une activité physique, progressez techniquement ou améliorez vos performances : quels que soient vos objectifs, profitez d'un accompagnement sur mesure au studio, avec une programmation à distance incluse, pour avancer à votre rythme."
+image: seance-coach
+image_alt: Un coach du studio accompagne une membre pendant un squat avec kettlebell
+actions:
+  - titre: Voir les offres
+    url: "#offres"
+---
+<section class="section">
+  <div class="conteneur">
+    <figure class="coach">
+      <div class="coach__portrait">
+        {% include img.html src="coach-simon" alt="Simon, kettlebell tenu bras tendu au-dessus de la tête" sizes="(min-width: 48rem) 22rem, 90vw" %}
+        <p class="coach__prenom">Simon</p>
+      </div>
+      <blockquote>
+        <p>« Au studio, on privilégie une approche fonctionnelle. On travaille avec des exercices simples, pensés pour vous aider à mieux bouger au quotidien, avec une programmation progressive adaptée à vos objectifs.</p>
+        <p>Notre objectif est de vous aider à obtenir des résultats durables, dans un cadre motivant, bienveillant et surtout adapté à votre rythme. »</p>
+      </blockquote>
+      <figcaption>
+        <p>Simon, headcoach au Studio et préparateur physique</p>
+        <p class="actions"><a class="bouton" href="{{ site.data.studio.whatsapp_pt }}" rel="noopener">Programmer une séance d'essai avec Simon sur WhatsApp</a></p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section section--brume">
+  <div class="conteneur">
+    <div class="deux-colonnes">
+      <h2>Notre approche fonctionnelle</h2>
+      <div class="lecture">
+        <p>Au studio comme à distance, votre coach ajuste votre programme pour garantir des progrès durables avec une approche fonctionnelle.</p>
+        <p>Votre coaching individuel fonctionnel ne se limite pas à vous faire transpirer : il est pensé pour atteindre vos objectifs et améliorer concrètement votre qualité de vie au quotidien.</p>
+      </div>
+    </div>
+    <details class="depliant">
+      <summary>En savoir plus sur notre approche fonctionnelle</summary>
+      <div class="depliant__corps">
+        <h3>Coaching individuel fonctionnel : améliorez votre corps pour mieux vivre au quotidien</h3>
+        <p>Chaque séance de Personal Training est conçue pour rendre votre corps plus mobile, plus fort et plus efficace dans vos mouvements de tous les jours.</p>
+        <p><strong>Votre corps, vos habitudes, vos douleurs éventuelles et vos objectifs guident chaque décision.</strong></p>
+        <h3>Une approche fonctionnelle centrée sur vous</h3>
+        <p>L'approche est simple : corriger ce qui vous freine et développer ce qui va vous permettre d'optimiser l'atteinte de vos objectifs.</p>
+        <p>La base de votre programme de coaching fonctionnel vise à améliorer :</p>
+        <ul>
+          <li>votre mobilité articulaire,</li>
+          <li>votre posture,</li>
+          <li>votre coordination et votre équilibre,</li>
+          <li>votre efficacité mécanique dans chaque mouvement,</li>
+          <li>votre force.</li>
+        </ul>
+        <p><strong>Cette approche vous permet d'atteindre vos objectifs de manière plus optimale et durable (perte de poids, remise en forme, renforcement musculaire, tonification ou optimisation de vos performances) grâce à un accompagnement entièrement adapté à votre profil et à votre quotidien.</strong></p>
+        <h3>Moins de douleurs, meilleur quotidien</h3>
+        <p>En plus d'atteindre vos objectifs, le coaching fonctionnel vous permet de :</p>
+        <ul>
+          <li>réduire les douleurs liées au mode de vie (dos, épaules, hanches…),</li>
+          <li>retrouver des mouvements fluides et naturels,</li>
+          <li>renforcer votre corps de manière intelligente et progressive,</li>
+          <li>gagner en aisance dans vos gestes du quotidien.</li>
+        </ul>
+        <p><strong>Vous ne vous entraînez pas uniquement pour le sport, mais pour mieux bouger, mieux vivre et durer dans le temps.</strong></p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="section" id="offres" aria-labelledby="titre-offres">
+  <div class="conteneur">
+    <h2 id="titre-offres">Nos offres</h2>
+    <h3>Personal Training individuel</h3>
+    {% include offres.html famille="pt" h="h4" %}
+    <h3>Personal Training duo</h3>
+    {% include offres.html famille="pt-duo" h="h4" %}
+  </div>
+</section>
+
+{% include contact.html texte="Contactez-nous pour programmer une séance ou échanger sur vos besoins." whatsapp=true %}
+
+{% include avis.html %}

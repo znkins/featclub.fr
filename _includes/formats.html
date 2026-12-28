@@ -1,0 +1,23 @@
+{%- comment %} Les deux formats du studio, avec le prix de la séance d'essai lu dans _data/offres.yml. {% endcomment -%}
+{%- assign essai_pt = site.data.offres | where: "id", "essai-pt" | first -%}
+{%- assign essai_sgt = site.data.offres | where: "id", "essai-sgt" | first -%}
+<div class="formats">
+  <article class="format format--pt">
+    {% include img.html src="seance-coach" alt="Un coach accompagne une membre pendant un squat avec kettlebell" sizes="(min-width: 50rem) 36rem, 100vw" class="format__photo" %}
+    <div class="format__corps">
+      <h3 class="format__titre"><a href="{{ '/pages/personal-training' | relative_url }}">Personal Training</a></h3>
+      <p>Un coaching 100 % personnalisé au studio, avec une programmation à distance incluse.</p>
+      <p class="format__essai">Séance d'essai <strong>{{ essai_pt.prix }}</strong></p>
+      <p class="format__suite" aria-hidden="true">Découvrir le Personal Training</p>
+    </div>
+  </article>
+  <article class="format format--sgt">
+    {% include img.html src="groupe-studio" alt="Cinq membres posent ensemble après une séance, devant le tableau du studio" sizes="(min-width: 50rem) 36rem, 100vw" class="format__photo" %}
+    <div class="format__corps">
+      <h3 class="format__titre"><a href="{{ '/pages/small-group-training' | relative_url }}">Small Group Training</a></h3>
+      <p>Cross Training, Run Training, Boxe ou Pilates, à 6 personnes maximum.</p>
+      <p class="format__essai">Séance d'essai <strong>{{ essai_sgt.prix }}</strong></p>
+      <p class="format__suite" aria-hidden="true">Découvrir le Small Group Training</p>
+    </div>
+  </article>
+</div>

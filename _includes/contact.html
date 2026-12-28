@@ -1,0 +1,17 @@
+{%- comment %} Bloc « Une question ? ». Paramètres facultatifs : titre, texte, whatsapp (true pour proposer WhatsApp avec le headcoach). {% endcomment -%}
+{%- assign studio = site.data.studio -%}
+<section class="section section--brume" aria-labelledby="titre-question">
+  <div class="conteneur question">
+    <div>
+      <h2 id="titre-question">{{ include.titre | default: "Une question ?" }}</h2>
+      <p>{{ include.texte | default: "Écrivez-nous, nous essayons de répondre dans les meilleurs délais." }}</p>
+    </div>
+    <p class="actions">
+      <a class="bouton" href="mailto:{{ studio.email }}">Écrire à {{ studio.email }}</a>
+      {%- if include.whatsapp %}
+      <a class="bouton bouton--contour" href="{{ studio.whatsapp_pt }}" rel="noopener">WhatsApp avec le headcoach Simon</a>
+      {%- endif %}
+      <a class="bouton bouton--contour" href="{{ studio.instagram }}" rel="noopener">Instagram</a>
+    </p>
+  </div>
+</section>

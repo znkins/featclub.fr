@@ -1,0 +1,145 @@
+---
+permalink: /pages/small-group-training
+title: Small Group Training
+titre_coupe: "Small Group<br>Training"
+etiquette: 6 personnes maximum
+titre_seo: Small Group Training | Coaching en petit groupe au Studio FEATCLUB
+description: "Progressez grâce au Small Group Training chez FEATCLUB. Des séances en petit groupe, encadrées par un coach, pour allier motivation et suivi de qualité."
+chapeau: "En format semi-personnalisé, les Small Group Trainings allient la précision du coaching individuel et l'énergie du collectif. Une programmation est pensée pour chaque activité afin d'assurer une progression efficace."
+image: groupe-studio
+image_alt: Cinq membres posent ensemble après une séance, devant le tableau du studio
+actions:
+  - titre: Programmer une séance
+    url: "#planning"
+  - titre: Voir les offres
+    url: "#offres"
+---
+<section class="section section--brume" aria-labelledby="titre-cours">
+  <div class="conteneur">
+    <h2 id="titre-cours">Nos cours</h2>
+    <p class="chapeau">6 personnes maximum, 50 minutes.</p>
+    <ul class="cours">
+      {%- for c in site.data.cours %}
+      <li class="cours__carte">
+        <div class="cours__tete">
+          <h3 class="cours__nom">{{ c.nom | escape }}</h3>
+          {%- if c.nouveau %}
+          <p class="vignette">Nouveau cours</p>
+          {%- endif %}
+        </div>
+        <p class="cours__surnom">{{ c.surnom | escape }}</p>
+        <ul class="cours__points">
+          {%- for point in c.points %}
+          <li>{{ point | escape }}</li>
+          {%- endfor %}
+        </ul>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="conteneur">
+    <div class="deux-colonnes">
+      <h2>S'entraîner en petit groupe</h2>
+      <div class="lecture">
+        <p>Le Small Group Training consiste à s'entraîner en groupes restreints, avec un nombre limité de participants. Cela permet au coach de rester attentif à chacun, tout en créant une dynamique de groupe stimulante.</p>
+        <p>Chaque séance est construite autour d'objectifs précis et s'adapte au niveau des participants afin de garantir une progression cohérente et sécurisée.</p>
+      </div>
+    </div>
+    <details class="depliant">
+      <summary>En savoir plus</summary>
+      <div class="depliant__corps">
+        <p>Toutes les séances de coaching en petit groupe sont encadrées par des coachs sportifs expérimentés. Une attention particulière est portée à la technique, à la posture et à la qualité des mouvements afin de prévenir les blessures et favoriser une progression durable.</p>
+        <p>Ce format permet de rester régulier dans sa pratique tout en prenant plaisir à s'entraîner. L'objectif est de proposer un entraînement efficace, accessible et motivant.</p>
+        <p>Le Small Group Training s'inscrit dans une démarche globale de bien-être, de régularité et de progression.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="section section--brume" id="offres" aria-labelledby="titre-offres">
+  <div class="conteneur">
+    <h2 id="titre-offres">Nos offres</h2>
+    <h3>Pour découvrir</h3>
+    {% include offres.html famille="sgt" genre="essai" h="h4" %}
+    <h3>Packs</h3>
+    {% include offres.html famille="sgt" genre="pack" h="h4" %}
+    <h3>Abonnements mensuels</h3>
+    {% include offres.html famille="sgt" genre="abonnement-mensuel" h="h4" %}
+    <h3>Abonnements annuels</h3>
+    {% include offres.html famille="sgt" genre="abonnement-annuel" h="h4" %}
+    <h3>Séance à l'unité</h3>
+    {% include offres.html famille="sgt" genre="drop-in" h="h4" %}
+  </div>
+</section>
+
+<section class="section" id="planning" aria-labelledby="titre-planning">
+  <div class="conteneur">
+    <h2 id="titre-planning">Planning</h2>
+    <p class="lecture">Choisissez un créneau dans le planning pour réserver votre séance.</p>
+    <div class="planning">
+      <div id="bsport-widget-350862"></div>
+      <noscript>Le planning de réservation a besoin de JavaScript. Vous pouvez aussi nous écrire à <a href="mailto:{{ site.data.studio.email }}">{{ site.data.studio.email }}</a>.</noscript>
+    </div>
+  </div>
+</section>
+
+<section class="section section--verte" aria-labelledby="titre-parrainage">
+  <div class="conteneur deux-colonnes">
+    <h2 id="titre-parrainage">Parrainer un(e) ami(e)</h2>
+    <ol class="lecture">
+      <li>Se connecter à son compte via le bouton en bas à gauche de la page.</li>
+      <li>Copier le lien de parrainage et le partager avec un(e) ami(e) (3 partages maximum).</li>
+    </ol>
+  </div>
+  <div id="bsport-widget-797156"></div>
+</section>
+
+{% include avis.html %}
+
+{%- comment %} Widgets de réservation bsport : le planning et le parrainage. Code fourni par bsport. {% endcomment %}
+<script>
+  (function (d, s, src) {
+    if (!d.getElementById("bsport-widget-cdn")) {
+      var e = d.createElement(s);
+      e.id = "bsport-widget-cdn";
+      e.src = src;
+      d.head.appendChild(e);
+    }
+  })(document, "script", "https://cdn.bsport.io/scripts/widget.js");
+
+  function MountBsportWidget(config, repeat) {
+    repeat = repeat || 1;
+    if (repeat > 50) return;
+    if (!window.BsportWidget) {
+      return setTimeout(function () { MountBsportWidget(config, repeat + 1); }, 100 * repeat);
+    }
+    BsportWidget.mount(config);
+  }
+
+  MountBsportWidget({
+    parentElement: "bsport-widget-350862",
+    companyId: 4167,
+    franchiseId: null,
+    dialogMode: 1,
+    widgetType: "calendar",
+    showFab: false,
+    fullScreenPopup: false,
+    styles: undefined,
+    config: { calendar: { establishments: [14170], establishmentGroups: [], todayOnly: false, compactMode: true } }
+  });
+
+  MountBsportWidget({
+    parentElement: "bsport-widget-797156",
+    companyId: 4167,
+    franchiseId: null,
+    dialogMode: 1,
+    widgetType: "referral",
+    showFab: true,
+    fullScreenPopup: false,
+    styles: undefined,
+    config: { referral: {} }
+  });
+</script>
