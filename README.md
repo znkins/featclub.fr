@@ -77,21 +77,9 @@ GitHub Pages : aucune étape de construction à maintenir, aucune dépendance,
 aucune extension. Le navigateur ne reçoit que du HTML, une feuille de style,
 deux polices et un script de trente-cinq lignes.
 
-```
-_config.yml          réglages de Jekyll
-_data/               le contenu qui change : studio, offres, cours, avis, menu
-_includes/           les morceaux réutilisés (en-tête, pied de page, tarifs, avis…)
-_layouts/            les gabarits : default (ossature), page, texte, redirection
-pages/               une page par fichier
-policies/            la page Coordonnées (adresse reprise de l'ancien site)
-index.html           l'accueil
-404.html             la page introuvable
-assets/css/site.css  toute la mise en forme, commentée
-assets/js/site.js    menu mobile et carte à la demande
-assets/fonts/        League Spartan et Contrail One (licence OFL jointe)
-assets/img/          photos et logo
-tools/               outil facultatif de préparation des photos
-```
+Pour reprendre le développement, le dossier [`docs/`](docs/) détaille les
+[principes](docs/principes.md) à respecter, l'[architecture](docs/architecture.md)
+et le [contenu de chaque fichier](docs/fichiers.md).
 
 Quelques choix à connaître :
 
